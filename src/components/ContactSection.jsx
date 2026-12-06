@@ -81,11 +81,19 @@ const ContactSection = () => {
         emailjs.sendForm(serviceId, templateId, form.current, publicKey)
             .then((result) => {
                 console.log(result.text);
+                setFormData({
+                    from_name: '',
+                    from_email: '',
+                    subject: '',
+                    message: ''
+                });
+                setCharCount(0);
+                setErrors({});
+                form.current?.reset();
                 setStatus({
                     success: true,
                     message: 'Your message has been sent successfully! I\'ll get back to you soon.'
                 });
-                form.current.reset();
             })
             .catch((error) => {
                 console.error('Error:', error);
@@ -96,10 +104,6 @@ const ContactSection = () => {
             })
             .finally(() => {
                 setIsSubmitting(false);
-                // Clear status after 5 seconds
-                setTimeout(() => {
-                    setStatus({ success: null, message: '' });
-                }, 5000);
             });
     };
 
