@@ -4,7 +4,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
 import { ArrowLeft, Clock, Calendar, Tag, Share2, Bookmark, MessageSquare, Heart, ThumbsUp, Eye, Copy, Check } from 'lucide-react'
 import { getEntries } from '../utils/contentful'
-import { setPageSEO } from '../utils/seo'
+import { setPageSEO, encodeSlug } from '../utils/seo'
 
 const extractRichTextText = (node) => {
   if (!node) return ''
@@ -68,7 +68,7 @@ export default function BlogPost() {
           setPageSEO({
             title: `${posts[0].fields.title} | Yves Olivier NSENGIYUMVA`,
             description: posts[0].fields.excerpt || `Read ${posts[0].fields.title} on Yves Olivier NSENGIYUMVA's blog.`,
-            canonicalPath: `/blog/${slug}`
+            canonicalPath: `/blog/${encodeSlug(posts[0].fields.slug || slug)}`
           })
           setRelatedPosts(related)
           
@@ -86,6 +86,13 @@ export default function BlogPost() {
           // Check if post is liked
           const likedPosts = JSON.parse(localStorage.getItem('likedPosts') || '[]')
           setIsLiked(likedPosts.includes(slug))
+        } else {
+          setPageSEO({
+            title: 'Post Not Found | Yves Olivier NSENGIYUMVA',
+            description: 'The requested blog article could not be found.',
+            canonicalPath: '/blog',
+            robots: 'noindex, follow'
+          })
         }
       } catch (error) {
         console.error('Error fetching post:', error)
@@ -482,7 +489,7 @@ export default function BlogPost() {
               {relatedPosts.map((relatedPost) => (
                 <Link
                   key={relatedPost.sys.id}
-                  to={`/blog/${relatedPost.fields.slug}`}
+                  to={`/blog/${encodeSlug(relatedPost.fields.slug)}`}
                   className="group"
                 >
                   <article className="h-full bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">

@@ -1,1 +1,7 @@
-/*    /index.html   200
+# Enforce single-hop canonical HTTPS apex domain
+http://www.yvesfoex.me/*    https://yvesfoex.me/:splat    301!
+https://www.yvesfoex.me/*   https://yvesfoex.me/:splat    301!
+http://yvesfoex.me/*        https://yvesfoex.me/:splat    301!
+
+# SPA fallback for client-side routes
+/*                          /index.html                   200

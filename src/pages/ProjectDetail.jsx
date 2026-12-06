@@ -4,7 +4,7 @@ import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, Github, ExternalLink } from 'lucide-react'
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
 import { getProjectBySlug } from '../utils/projectService'
-import { setPageSEO } from '../utils/seo'
+import { setPageSEO, encodeSlug } from '../utils/seo'
 import { TechIconBadge } from '../components/HomeProjects'
 
 const ProjectDetail = () => {
@@ -21,7 +21,14 @@ const ProjectDetail = () => {
           setPageSEO({
             title: `${project.fields.title} | Yves Olivier NSENGIYUMVA`,
             description: project.fields.description || `Explore ${project.fields.title}, built by Yves Olivier NSENGIYUMVA.`,
-            canonicalPath: `/projects/${slug}`
+            canonicalPath: `/projects/${encodeSlug(project.fields.slug || slug)}`
+          })
+        } else {
+          setPageSEO({
+            title: 'Project Not Found | Yves Olivier NSENGIYUMVA',
+            description: 'The requested project could not be found.',
+            canonicalPath: '/projects',
+            robots: 'noindex, follow'
           })
         }
       } catch (error) {

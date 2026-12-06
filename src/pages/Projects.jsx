@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { Github, ExternalLink, Calendar, Tag } from 'lucide-react'
 import { getProjects } from '../utils/projectService'
 import { format } from 'date-fns'
-import { setPageSEO } from '../utils/seo'
+import { setPageSEO, encodeSlug } from '../utils/seo'
 import { TechIconBadge } from '../components/HomeProjects'
 
 const ProjectsPage = () => {
@@ -90,7 +90,7 @@ const ProjectsPage = () => {
               className="group"
             >
               <Link
-                to={`/projects/${project.fields.slug}`}
+                to={`/projects/${encodeSlug(project.fields.slug)}`}
                 className="block h-full"
                 aria-label={`View details of project ${project.fields.title}`}
               >

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { getEntries } from '../utils/contentful'
 import { motion } from 'framer-motion'
 import { Calendar, ArrowRight } from 'lucide-react'
-import { setPageSEO } from '../utils/seo'
+import { setPageSEO, encodeSlug } from '../utils/seo'
 
 // Simple cache implementation
 const postCache = new Map()
@@ -121,7 +121,7 @@ export default function Blog() {
               className="group"
             >
               <Link 
-                to={`/blog/${post.fields.slug}`} 
+                to={`/blog/${encodeSlug(post.fields.slug)}`} 
                 className="block h-full"
                 aria-label={`Read more about ${post.fields.title}`}
               >
