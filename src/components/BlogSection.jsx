@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Calendar, ArrowRight } from 'lucide-react';
 import { getEntries } from '../utils/contentful';
+import { encodeSlug } from '../utils/seo';
 import SectionHeading from './SectionHeading';
 import { playClick } from '../utils/sound';
 
@@ -113,7 +114,7 @@ export default function BlogSection() {
                 className="group relative flex flex-col justify-between rounded-xl bg-gray-50/70 dark:bg-[#0d101d] border border-gray-200 dark:border-white/10 hover:border-primary-500/40 dark:hover:border-primary-500/40 shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden"
               >
                 <Link 
-                  to={`/blog/${post.slug}`}
+                  to={`/blog/${encodeSlug(post.slug)}`}
                   onClick={() => playClick()}
                   className="flex flex-1 flex-col"
                 >

@@ -1,6 +1,6 @@
 // src/App.jsx
 import React, { useEffect, Suspense } from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ThemeProvider } from './contexts/ThemeContext';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -38,6 +38,36 @@ const LoadingFallback = () => (
     <div className="h-10 w-10 rounded-full border-2 border-primary-500/30 border-t-primary-500 animate-spin" />
   </div>
 );
+
+// Clean 404 fallback that marks unknown routes as noindex to prevent Soft 404s
+const NotFound = () => {
+  useEffect(() => {
+    setPageSEO({
+      title: 'Page Not Found | Yves Olivier NSENGIYUMVA',
+      description: 'The requested page could not be found.',
+      canonicalPath: '/',
+      robots: 'noindex, follow'
+    });
+  }, []);
+
+  return (
+    <section className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4 pt-28 pb-16">
+      <p className="text-sm font-mono uppercase tracking-widest text-primary-500 mb-2">404</p>
+      <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+        Page Not Found
+      </h1>
+      <p className="text-gray-600 dark:text-gray-400 max-w-md mb-8">
+        The page you are looking for does not exist or may have moved.
+      </p>
+      <Link
+        to="/"
+        className="inline-flex items-center px-6 py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-primary-600 to-cyan-500 hover:from-primary-500 hover:to-cyan-400 shadow-lg shadow-primary-500/25 transition-all"
+      >
+        Back to Home
+      </Link>
+    </section>
+  );
+};
 
 // This component handles scroll behavior
 const ScrollToTop = () => {
@@ -142,6 +172,14 @@ function AppContent() {
                 <ProjectsPage />
                 <Footer />
               </Suspense>
+            } />
+            <Route path="*" element={
+              <>
+                <NotFound />
+                <Suspense fallback={null}>
+                  <Footer />
+                </Suspense>
+              </>
             } />
           </Routes>
         </motion.main>

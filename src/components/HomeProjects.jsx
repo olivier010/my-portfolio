@@ -13,6 +13,7 @@ import {
 } from 'react-icons/si';
 import SectionHeading from './SectionHeading';
 import { getProjects } from '../utils/projectService';
+import { encodeSlug } from '../utils/seo';
 import { playClick } from '../utils/sound';
 
 // Helper to render branded colored tech icons
@@ -209,7 +210,7 @@ const HomeProjects = () => {
               >
                 {/* Compact Thumbnail Image */}
                 <Link
-                  to={`/projects/${project.slug}`}
+                  to={`/projects/${encodeSlug(project.slug)}`}
                   onClick={() => playClick()}
                   className="relative h-40 sm:h-44 w-full overflow-hidden block bg-gray-100 dark:bg-white/5"
                 >
@@ -235,7 +236,7 @@ const HomeProjects = () => {
                   <div>
                     {/* Title linked to project */}
                     <Link
-                      to={`/projects/${project.slug}`}
+                      to={`/projects/${encodeSlug(project.slug)}`}
                       onClick={() => playClick()}
                       className="block"
                     >
@@ -261,7 +262,7 @@ const HomeProjects = () => {
                   <div className="pt-3 border-t border-gray-100 dark:border-white/5 flex items-center justify-between">
                     {/* Read More button that opens the project */}
                     <Link
-                      to={`/projects/${project.slug}`}
+                      to={`/projects/${encodeSlug(project.slug)}`}
                       onClick={() => playClick()}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-primary-600 dark:text-primary-400 hover:text-primary-500 transition-colors group-hover:translate-x-0.5"
                     >
