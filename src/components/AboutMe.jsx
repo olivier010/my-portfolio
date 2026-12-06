@@ -153,7 +153,7 @@ const AboutMe = () => {
               <div className="flex items-center gap-5 mb-6">
                 <div className="relative group w-20 h-20 rounded-2xl overflow-hidden ring-2 ring-primary-500/30 shrink-0">
                   <img
-                    src="/yvs.png"
+                    src="/yvs.jpeg"
                     alt="Yves Olivier NSENGIYUMVA"
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     onError={(e) => {
